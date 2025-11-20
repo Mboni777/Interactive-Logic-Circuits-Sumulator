@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Logic Circuit Simulator</title>
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Logic Circuit Project</h1>
+    <p>Gervais Mbonikunda • Divine Ingabire • Tawanashe Makuvaza</p>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+
+    <!-- Main content at left -->
+    <div class="main-content">
+
+        <!-- CONTROL PANEL -->
+        <div class="info-panel">
+
+            <input
+                id="expr"
+                type="text"
+                placeholder="e.g. A ∧ ¬B ∨ C"
+            >
+
+            <!-- Operators -->
+            <div class="operator-grid">
+                <button class="opBtn" data-value="∧">∧</button>
+                <button class="opBtn" data-value="∨">∨</button>
+                <button class="opBtn" data-value="¬">¬</button>
+                <button class="opBtn" data-value="→">→</button>
+                <button class="opBtn" data-value="(">(</button>
+                <button class="opBtn" data-value=")">)</button>
+            </div>
+
+            <!-- Live Toggles -->
+            <div class="toggle-section">
+                <h4>Live Input Toggles</h4>
+                <div id="toggleContainer"></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="action-buttons">
+                <button id="drawBtn" class="btn-primary">Draw</button>
+                <button id="clearBtn" class="btn-secondary">Clear</button>
+                <button id="printBtn" class="btn-success">Print</button>
+            </div>
+        </div>
+
+        <!-- CANVAS and TRUTH TABLE -->
+        <div id="printableArea">
+
+            <div id="circuitCanvas"></div>
+
+            <div id="exprPrint"></div>
+
+            <div id="truthTableContainer"></div>
+        </div>
+    </div>
+
+    <!-- RIGHT: NOTES PANEL -->
+    <div class="notes">
+
+        <h3>Notes, Guidance and Examples</h3>
+
+        <!-- Expression Examples -->
+        <div class="note-block">
+            <h4>Expression Examples</h4>
+            <pre>A ∧ B  
+A ∨ ¬B  
+¬A  
+(A ∧ B) ∨ C  
+(A ∨ B) → (C ∧ ¬D)</pre>
+        </div>
+
+        <!-- Operator Help -->
+        <div class="note-block">
+            <h4>Operator Reference</h4>
+            <ul>
+                <li><strong>∧</strong> = AND</li>
+                <li><strong>∨</strong> = OR</li>
+                <li><strong>¬</strong> = NOT</li>
+                <li><strong>→</strong> = IMPLIES (¬A ∨ B)</li>
+                <li>Variables must be capital letters (A, B, C...Z)</li>
+            </ul>
+        </div>
+
+        <!-- Syntax Tips -->
+        <div class="note-block">
+            <h4>Syntax Tips</h4>
+            <ul>
+                <li>No empty parentheses: <code>()</code></li>
+                <li>No two variables without an operator</li>
+                <li>Spacing doesn't matter</li>
+                <li>Nested parentheses fully supported</li>
+            </ul>
+        </div>
+
+        <!-- Canvas Usage Tips -->
+        <div class="note-block">
+            <h4>Canvas Tips</h4>
+            <ul>
+                <li>Scroll inside canvas to zoom</li>
+                <li>Drag canvas to move around</li>
+                <li>Click "Draw" after editing expression</li>
+                <li>"Print" creates 2-page output (circuit + truth table)</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © Discrete Math 2025
+</footer>
+
+<!-- Konva and Custom Script -->
+<script src="https://unpkg.com/konva@9/konva.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
